@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>M V Naveen | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E
+%3Crect width='100' height='100' rx='20' fill='%2300f2ff'/%3E
+%3Ctext x='50' y='65' font-size='50' text-anchor='middle'%3E🤓%3C/text%3E
+%3C/svg%3E">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: Poppins, sans-serif
+        }
+
+        body {
+            background: #0f0c29;
+            color: white;
+            padding-top: 70px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* BACKGROUND ANIMATION (Floating Particles) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 242, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(122, 0, 255, 0.05) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        /* Moving background light effects */
+        .bg-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: rgba(0, 242, 255, 0.1);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: moveGlow 15s infinite alternate;
+        }
+
+        @keyframes moveGlow {
+            from { top: -10%; left: -10%; }
+            to { top: 80%; left: 80%; }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(0, 0, 0, .6);
+            backdrop-filter: blur(10px)
+        }
+
+        .navbar-brand {
+            color: #00f2ff !important;
+            font-weight: 600
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 15px;
+            position: relative
+        }
+
+        .nav-link i {
+            color: #00f2ff;
+            margin-right: 6px
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* PHOTO: REVERTED TO CIRCLE & INCREASED SIZE */
+        .hero img {
+            width: 450px; /* Increased Size */
+            height: 450px;
+            object-fit: cover;
+            border-radius: 50%; /* Reverted to Circle */
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.3);
+            animation: floaty 6s ease-in-out infinite, glowPulse 4s infinite;
+            border: 4px solid rgba(0, 242, 255, 0.2);
+            transition: .4s;
+        }
+
+        .hero img:hover {
+            transform: scale(1.05);
+            border-color: #00f2ff;
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes glowPulse {
+            50% { box-shadow: 0 0 80px rgba(122, 0, 255, 0.4); }
+        }
+
+        /* TYPING NAME */
+        .typing-name {
+            display: inline-block;
+            color: #00f2ff;
+            font-weight: 600;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #00f2ff;
+            width: 0;
+            animation: typing 4s steps(22, end) infinite, blink .8s infinite;
+        }
+
+        @keyframes typing {
+            0% { width: 0 }
+            50% { width: 22ch }
+            100% { width: 0 }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 0
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px
+        }
+
+        /* CARDS */
+        .card {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 15px;
+            transition: .4s;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, .08);
+            border-color: #00f2ff;
+        }
+
+        /* ACCORDION */
+        .accordion-item {
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        .accordion-button {
+            background-color: transparent;
+            color: #fff;
+            box-shadow: none;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            color: #00f2ff;
+            background-color: rgba(0, 242, 255, 0.05);
+        }
+
+        /* BUTTON */
+        .btn-glow {
+            background: transparent;
+            color: #00f2ff;
+            border: 1px solid #00f2ff;
+            padding: 12px 35px;
+            transition: 0.3s;
+        }
+
+        .btn-glow:hover {
+            background: #00f2ff;
+            color: black;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.6);
+        }
+
+        /* MINIMALIST CONTACT */
+        .minimal-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #444;
+            color: white;
+            padding: 15px 0;
+            border-radius: 0;
+            transition: .3s;
+        }
+
+        .minimal-input:focus {
+            background: transparent;
+            border-bottom: 1px solid #00f2ff;
+            box-shadow: none;
+            color: white;
+        }
+
+        /* FOOTER ANIMATION */
+        footer {
+            text-align: center;
+            padding: 40px 15px;
+            background: #080808;
+            border-top: 1px solid #222;
+        }
+
+        .footer-icons a {
+            font-size: 1.5rem;
+            color: #555;
+            margin: 0 15px;
+            transition: 0.4s;
+            display: inline-block;
+        }
+
+        .footer-icons a:hover {
+            color: #00f2ff;
+            transform: translateY(-10px) scale(1.2);
+            text-shadow: 0 0 15px #00f2ff;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+            animation: fadeIn 3s infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-code-slash"></i> MyPortfolio</a>
+            <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#nav">☰</button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home"><i class="bi bi-house"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#journey"><i class="bi bi-compass"></i>Journey</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills"><i class="bi bi-lightning"></i>Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects"><i class="bi bi-kanban"></i>Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope"></i>Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 order-2 order-md-1">
+                    <h1><span class="typing-name">Hello,I'm M V Naveen</span></h1>
+                    <p class="lead mt-3">Web Developer • Designer • Geek</p>
+                    <p class="text-white-50">Turning complex problems into elegant digital solutions through modern web technologies.</p>
+                    <a href="#projects" class="btn btn-glow mt-4 rounded-pill">Explore My Work</a>
+                </div>
+                <div class="col-md-6 text-center order-1 order-md-2 mb-5 mb-md-0">
+                    <img src="IMG_0134_Original.jpeg" alt="M V Naveen">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey">
+        <div class="container">
+            <h2 class="section-title">My Journey</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="accordion" id="portfolioAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c1">
+                                    <i class="bi bi-mortarboard me-2"></i> Education & Background
+                                </button>
+                            </h2>
+                            <div id="c1" class="accordion-collapse collapse" data-bs-parent="#portfolioAccordion">
+                                <div class="accordion-body">
+                                    Focused on Computer Science fundamentals, logic building, and scalable software architecture.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2">
+                                    <i class="bi bi-code-square me-2"></i> Engineering Philosophy
+                                </button>
+                            </h2>
+                            <div id="c2" class="accordion-collapse collapse" data-bs-parent="#portfolioAccordion">
+                                <div class="accordion-body">
+                                    I prioritize user-centric design and efficient backend workflows. Clean code is not an option; it's a requirement.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4"><div class="card p-4"><i class="bi bi-filetype-html fs-1 text-info mb-3"></i><h5>HTML5</h5></div></div>
+                <div class="col-md-4 mb-4"><div class="card p-4"><i class="bi bi-filetype-css fs-1 text-info mb-3"></i><h5>CSS3</h5></div></div>
+                <div class="col-md-4 mb-4"><div class="card p-4"><i class="bi bi-filetype-js fs-1 text-info mb-3"></i><h5>JavaScript</h5></div></div>
+                <div class="col-md-4 mb-4"><div class="card p-4"><i class="bi bi-bootstrap fs-1 text-info mb-3"></i><h5>Bootstrap</h5></div></div>
+                <div class="col-md-4 mb-4"><div class="card p-4"><i class="bi bi-filetype-py fs-1 text-info mb-3"></i><h5>Python</h5></div></div>
+                <div class="col-md-4 mb-4"><div class="card p-4"><i class="bi bi-cloud fs-1 text-info mb-3"></i><h5>AWS</h5></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card p-4">
+                        <h4>Malaria Cell Detection</h4>
+                        <p class="text-white-50">CNN-based Deep Learning system for medical imaging analysis.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card p-4">
+                        <h4>Logistics Management</h4>
+                        <p class="text-white-50">Real-time supply chain tracking and fleet optimization software.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card p-4">
+                        <h4>Sree Dhatri Holidays</h4>
+                        <p class="text-white-50">High-performance booking engine for premium travel services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container text-center">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <input class="minimal-input w-100 mb-4" placeholder="Your Name">
+                    <input class="minimal-input w-100 mb-4" placeholder="Your Email">
+                    <textarea rows="2" class="minimal-input w-100 mb-5" placeholder="Your Message"></textarea>
+                    <button class="btn btn-glow w-100">SEND MESSAGE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-icons">
+            <a href="https://github.com/"><i class="bi bi-github"></i></a>
+            <a href="https://linkedin.com"><i class="bi bi-linkedin"></i></a>
+            <a href="https://twitter.com"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://instagram.com"><i class="bi bi-instagram"></i></a>
+        </div>
+        <div class="copyright">
+            © 2026 M V Naveen | Crafted with Passion & Code
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
